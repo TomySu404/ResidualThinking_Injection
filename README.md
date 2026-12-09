@@ -26,7 +26,35 @@
 
 令 $a$ 为实际输出的 token，$E[v]$ 为 token $v$ 的嵌入，$q(v)$ 为在 top-$K$ 内重新归一化后的概率（候选集外为零）。记 $\epsilon=1-q(a)$。
 
+### 从熵到差分范数
+
+给定当前步的 logits $z$ 和前 $K$ 个候选组成的集合 $C$，先在 $C$ 内重新归一化。探针计算的是这个分布的 Shannon 熵：
+
+$$
+q(v)=\frac{\exp z_v}{\sum_{u\in C}\exp z_u}\quad(v\in C),
+\qquad H(q)=-\sum_{v\in C}q(v)\log q(v).
+$$
+
+熵描述候选概率有多分散。要把它与 RTI 的更新联系起来，可以先把概率拆成锚点质量 $q(a)=1-\epsilon$ 和备选质量 $\epsilon$。当 $\epsilon>0$ 时，令 $r(v)=q(v)/\epsilon$（$v\ne a$），则备选分布 $r$ 的概率和为 1。代入熵定义，并使用 $\log(\epsilon r(v))=\log\epsilon+\log r(v)$，得到
+
+$$
+H(q)=-(1-\epsilon)\log(1-\epsilon)-\epsilon\log\epsilon+\epsilon H(r).
+$$
+
+前两项度量锚点与整个备选集合之间的概率分配，最后一项记录备选集合内部的分散程度。固定 $r$ 时，
+
+$$
+\frac{\mathrm d H}{\mathrm d\epsilon}
+=\log\frac{1-\epsilon}{\epsilon}+H(r).
+$$
+
+如果锚点是概率最大的 token，则 $\epsilon\max_v r(v)\le 1-\epsilon$。再由 $H(r)\ge-\log\max_v r(v)$，可知上式非负。也就是说，在备选分布的形状固定、锚点始终为众数的情况下，增加备选质量会使熵非减。
+
+下一步是把备选质量与嵌入联系起来。P1 给出 $\|\Delta\|\le\epsilon D_{\max}$，P3 则给出精确分解 $\|\Delta\|=\epsilon\|c-E[a]\|$。其中 $c$ 是备选嵌入的加权质心。即使 $\epsilon$ 较大，方向相反的偏移也可能抵消，使质心靠近锚点。论文图 2 测量的是实际模型中熵与范数的相关性。该探针取 argmax 作为锚点，实际解码用输出的 token。
+
 ### P1 · 范数上界
+
+**动机。** RTI 每一步都能从 logits 构造更新。我们希望回答的是，模型已把大部分概率给实际输出的 token 时，更新会不会自然变小。范数上界用锚点之外的总概率质量来回答这个问题，也适用于采样输出和 argmax 不一致的情况。
 
 锚点项 $q(a)(E[a]-E[a])$ 为零。对剩余项应用三角不等式，得到
 
@@ -45,6 +73,8 @@ $$
 
 ### P2 · 注入方向的一阶效应
 
+**动机。** P1 解释更新能有多大，但等长的两个向量可能把下游读出推向相反方向。这里用一阶展开把长度和方向的作用分开，也说明为什么实验要拿等范数随机方向作对照。
+
 设 $g$ 是在残差状态 $h$ 处可微的标量读出。对扰动 $\delta$ 做一阶展开，
 
 $$
@@ -54,6 +84,8 @@ $$
 固定范数时，一阶效应由扰动在读出梯度上的投影决定。若 $\mathbb E[\delta\mid h]=0$，则条件期望满足 $\mathbb E[\nabla g(h)^\top\delta\mid h]=0$。对 RTI，投影为 $\alpha\nabla g(h)^\top\Delta$，其符号取决于当前状态和读出。
 
 ### P3 · 备选嵌入的加权质心
+
+**动机。** 直接使用软嵌入会带上已输出 token 的绝对嵌入。RTI 做减法，是为了提取相对于当前 token 的位移。质心分解给出这段位移的终点，并说明备选概率质量和嵌入几何各自起什么作用。
 
 当 $\epsilon>0$，令 $c=\epsilon^{-1}\sum_{v\ne a}q(v)E[v]$。将平方距离围绕 $c$ 展开，交叉项因 $\sum_{v\ne a}q(v)(c-E[v])=0$ 而消失：
 

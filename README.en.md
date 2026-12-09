@@ -26,7 +26,35 @@ Based on Algorithm 1 in the paper. E is the token embedding table, α is the inj
 
 Let $a$ be the emitted token, $E[v]$ the embedding of token $v$, and $q(v)$ its probability renormalized over the top-$K$ candidates and extended by zero elsewhere. Write $\epsilon=1-q(a)$.
 
+### From entropy to the differential norm
+
+Given logits $z$ and the set $C$ of the top $K$ candidates, renormalize within $C$. The probes use the Shannon entropy of this distribution:
+
+$$
+q(v)=\frac{\exp z_v}{\sum_{u\in C}\exp z_u}\quad(v\in C),
+\qquad H(q)=-\sum_{v\in C}q(v)\log q(v).
+$$
+
+Entropy measures how spread out the candidate probabilities are. To connect it to the RTI update, split the probability mass into anchor mass $q(a)=1-\epsilon$ and alternative mass $\epsilon$. When $\epsilon>0$, define $r(v)=q(v)/\epsilon$ for $v\ne a$. The alternative probabilities sum to one. Substituting into the entropy definition and using $\log(\epsilon r(v))=\log\epsilon+\log r(v)$ gives
+
+$$
+H(q)=-(1-\epsilon)\log(1-\epsilon)-\epsilon\log\epsilon+\epsilon H(r).
+$$
+
+The first two terms describe the split between the anchor and the alternatives as a group. The last term accounts for how probability is distributed within the alternatives. Holding $r$ fixed gives
+
+$$
+\frac{\mathrm d H}{\mathrm d\epsilon}
+=\log\frac{1-\epsilon}{\epsilon}+H(r).
+$$
+
+If the anchor remains the most probable token, $\epsilon\max_v r(v)\le 1-\epsilon$. Since $H(r)\ge-\log\max_v r(v)$, the derivative is nonnegative. Thus entropy is nondecreasing with alternative mass along a fixed alternative distribution while the anchor remains modal.
+
+The next step connects that mass to the embedding space. P1 bounds the norm by $\epsilon D_{\max}$, and P3 gives the exact decomposition $\|\Delta\|=\epsilon\|c-E[a]\|$, where $c$ is the weighted centroid of the alternatives. Opposing offsets can cancel and place the centroid close to the anchor even when $\epsilon$ is substantial. Figure 2 measures the entropy–norm association in the model. The probe uses the argmax anchor, while RTI decoding uses the emitted token.
+
 ### P1 · Norm bound
+
+**Motivation.** RTI can construct an update at every decoding step. We ask whether it becomes small when the model assigns most of its probability to the emitted token. The norm bound answers this in terms of the total mass outside the anchor, including when sampling emits a token other than the argmax.
 
 The anchor term $q(a)(E[a]-E[a])$ vanishes. Applying the triangle inequality to the remaining terms gives
 
@@ -45,6 +73,8 @@ When $\pi=q$, the expression in parentheses is Gini impurity. The actual norm al
 
 ### P2 · First-order effect of direction
 
+**Motivation.** P1 bounds the size of the update. Two vectors of that size can still move a downstream readout in opposite directions. A first-order expansion separates magnitude from alignment with the readout gradient and motivates the matched-norm random-direction control.
+
 For a scalar readout $g$ differentiable at residual state $h$, a perturbation $\delta$ gives
 
 $$
@@ -54,6 +84,8 @@ $$
 At a fixed norm, the first-order effect is determined by the projection onto the readout gradient. If $\mathbb E[\delta\mid h]=0$, then $\mathbb E[\nabla g(h)^\top\delta\mid h]=0$. For RTI, the projection is $\alpha\nabla g(h)^\top\Delta$, whose sign depends on the state and readout.
 
 ### P3 · Weighted centroid of the alternatives
+
+**Motivation.** The soft embedding includes the absolute embedding of the emitted token. RTI subtracts that anchor to extract a displacement relative to the token already chosen. The centroid decomposition identifies where that displacement points and separates the effects of alternative probability mass and embedding geometry.
 
 For $\epsilon>0$, let $c=\epsilon^{-1}\sum_{v\ne a}q(v)E[v]$. Expanding the squared distances around $c$ cancels the cross term because $\sum_{v\ne a}q(v)(c-E[v])=0$:
 

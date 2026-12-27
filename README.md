@@ -128,4 +128,4 @@ PYTHONPATH=. python examples/run_batch.py --model ./models/Qwen3-4B \
 
 ## 复现结果与运行日志
 
-因作者工作变动，我们无法继续访问原实验服务器，因此在新环境中重新开展代码效果复现实验，复现论文的主要结果。[复现结果与运行日志](results_log/seed46/README.md)涵盖 MATH500、HumanEval、MBPP 和 IFEval 四个任务，共 23 组模型与任务组合。每组均使用引擎 seed 46，分别运行基线和 RTI。
+因作者的工作变动，我无法继续访问原实验服务器，因此在新环境中重新开展代码效果复现实验，复现论文的主要结果。[复现结果与运行日志](results_log/seed46/README.md)涵盖 MATH500、HumanEval、MBPP 和 IFEval 四个任务，共约 20 组模型与任务组合。每组均使用引擎 seed 46，分别运行基线和 RTI。

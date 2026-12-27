@@ -1,0 +1,8 @@
+{
+  "benchmark": "math500",
+  "model": "llama-3.2-3b-instruct",
+  "best_alpha": "0.8",
+  "test_baseline": 0.445,
+  "test_ours": 0.455,
+  "delta_pp": 1.0
+}

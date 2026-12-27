@@ -4,7 +4,7 @@
 
 *Residual Thinking Injection: Rethinking Soft Token Signals for LLM Reasoning Enhancement* · **AAAI 2027**
 
-> **Planned open-source release · January 10, 2027.** The code is undergoing pre-release review. Installation and reproduction instructions will accompany the release.
+[Installation and evaluation](#running-rti) · [Reproduction results and logs](results_log/seed46/README.en.md) · [Examples and batch presets](examples/README.md)
 
 ## Method
 
@@ -112,3 +112,20 @@ Hence $c$ uniquely minimizes the objective. Writing the soft embedding as $(1-\e
 Paper Table 2. Scores are percentages. MATH500, MBPP, and HumanEval are averaged over seeds 46–48. AIME 2025 reports pass@8 at seed 46. Bold marks the best scores within each model.
 
 ![Paper Table 2 · Qwen3 main results](assets/main-results.png)
+
+## Running RTI
+
+Use a Linux GPU environment with vLLM installed. Run from the repository root with your own model and JSONL data. The example illustrates the CLI. Add `--baseline` and change the output path for a baseline run.
+
+```bash
+python -m pip install -e '.[test]'
+python -m pytest tests
+PYTHONPATH=. python examples/run_batch.py --model ./models/Qwen3-4B \
+  --data "$PWD/data/math500/test.jsonl" --dataset-name math500 \
+  --output-file ./output/ours/batch_output.jsonl --prompt-format chat \
+  --seed 46 --alpha 0.8 --residual-top-k 8 --max-tokens 8192
+```
+
+## Reproduction results and logs
+
+After a job change, we lost access to the original server and reran experiments in a new environment to reproduce the main findings. [Results and logs](results_log/seed46/README.en.md) cover 23 model–benchmark pairs across MATH500, HumanEval, MBPP, and IFEval. Each pair compares the baseline with RTI using engine seed 46.

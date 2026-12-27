@@ -1,0 +1,8 @@
+========== run_batch_flex ==========
+Model:          ./models/Meta-Llama-3.1-8B-Instruct/LLM-Research/Meta-Llama-3.1-8B-Instruct
+Residual arch:  LlamaForResidualInjection
+Dataset:        ifeval
+Baseline:       1
+Output:         ./output/llama/0604/ifeval/ifeval/Meta-Llama-3.1-8B-Instruct/batch_20260608_092055
+====================================
+Command: python ./examples/run_batch.py --model ./models/Meta-Llama-3.1-8B-Instruct/LLM-Research/Meta-Llama-3.1-8B-Instruct --data ./score/ifeval/if_eval-train.jsonl --data-root ./data --output-file ./output/llama/0604/ifeval/ifeval/Meta-Llama-3.1-8B-Instruct/batch_20260608_092055/batch_output.jsonl --batch-size 128 --max-tokens 4096 --alpha 0.03 --residual-top-k 8 --gpu-memory-utilization 0.95 --temperature 0.7 --top-p 0.8 --top-k 20 --presence-penalty 1.5 --num-samples 1 --passk-temperature 0.7 --passk-top-p 0.8 --prompt-format chat --skip 0 --inject-phase all --inject-layer 0 --summary-file ./output/llama/0604/ifeval/ifeval/Meta-Llama-3.1-8B-Instruct/batch_20260608_092055/batch_output.summary.json --dataset-name ifeval --prompt-field prompt --seed 46 --residual-arch LlamaForResidualInjection --baseline --enable-thinking --think-start-token <think> --think-end-token </think> --deterministic --cuda-launch-blocking

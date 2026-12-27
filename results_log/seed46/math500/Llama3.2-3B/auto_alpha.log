@@ -1,0 +1,14 @@
+[auto_alpha] Sun Jun 14 11:36:09 UTC 2026 bench=math500 model=llama-3.2-3b-instruct arch=LlamaForResidualInjection kind=nothink phase=all think='' topk=8 gpu=1
+[auto_alpha] dev=100 test=400
+[auto_alpha] === dev sweep (n=100) ===
+  dev α=0 -> 0.4000
+  dev α=0.02 -> 0.4200
+  dev α=0.03 -> 0.4400
+  dev α=0.5 -> 0.4300
+  dev α=0.8 -> 0.4600
+  dev α=1 -> 0.4300
+  dev α=3 -> 0.1800
+  dev α=8 -> 0.0500
+[auto_alpha] dev 最优 α=0.8 (acc=0.4600)
+[auto_alpha] === test (n=400) α=0.8 ===
+[auto_alpha] Sun Jun 14 12:18:27 UTC 2026 RESULT math500/llama-3.2-3b-instruct: base=0.4450 ours=0.4550 (α*=0.8)

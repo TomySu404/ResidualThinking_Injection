@@ -1,0 +1,14 @@
+[auto_alpha] Sun Jun 14 12:18:27 UTC 2026 bench=math500 model=meta-llama-3.1-8b-instruct arch=LlamaForResidualInjection kind=nothink phase=all think='' topk=8 gpu=1
+[auto_alpha] dev=100 test=400
+[auto_alpha] === dev sweep (n=100) ===
+  dev α=0 -> 0.4100
+  dev α=0.02 -> 0.4600
+  dev α=0.03 -> 0.4500
+  dev α=0.5 -> 0.4600
+  dev α=0.8 -> 0.4000
+  dev α=1 -> 0.4000
+  dev α=3 -> 0.2000
+  dev α=8 -> 0.0400
+[auto_alpha] dev 最优 α=0.02 (acc=0.4600)
+[auto_alpha] === test (n=400) α=0.02 ===
+[auto_alpha] Sun Jun 14 13:05:54 UTC 2026 RESULT math500/meta-llama-3.1-8b-instruct: base=0.4525 ours=0.4675 (α*=0.02)

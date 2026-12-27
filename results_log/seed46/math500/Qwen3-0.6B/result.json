@@ -1,0 +1,8 @@
+{
+  "benchmark": "math500",
+  "model": "qwen3-0.6b",
+  "best_alpha": "0.03",
+  "test_baseline": 0.665,
+  "test_ours": 0.68,
+  "delta_pp": 1.5
+}

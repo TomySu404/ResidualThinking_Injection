@@ -1,0 +1,8 @@
+========== run_batch_flex ==========
+Model:          ./models/Qwen3.5-35B-A3B/
+Residual arch:  Qwen3_5MoeForResidualInjection
+Dataset:        mbpp
+Baseline:       0
+Output:         ./output/0604/mbpp/mbpp/qwen3.5-35b-a3b/batch_20260604_201556
+====================================
+Command: python ./examples/run_batch.py --model ./models/Qwen3.5-35B-A3B/ --data ./score/mbpp/mbpp_sanitized_test.jsonl --data-root ./data --output-file ./output/0604/mbpp/mbpp/qwen3.5-35b-a3b/batch_20260604_201556/batch_output.jsonl --batch-size 128 --max-tokens 4096 --alpha 0.02 --residual-top-k 8 --gpu-memory-utilization 0.95 --temperature 0.6 --top-p 0.95 --top-k 20 --presence-penalty 0.0 --num-samples 1 --passk-temperature 0.6 --passk-top-p 0.95 --prompt-format chat --skip 0 --inject-phase think --inject-layer 0 --summary-file ./output/0604/mbpp/mbpp/qwen3.5-35b-a3b/batch_20260604_201556/batch_output.summary.json --dataset-name mbpp --prompt-field prompt --seed 46 --residual-arch Qwen3_5MoeForResidualInjection --enable-thinking --think-start-token <think> --think-end-token </think> --deterministic

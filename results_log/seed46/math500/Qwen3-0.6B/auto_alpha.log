@@ -1,0 +1,14 @@
+[auto_alpha] Sun Jun 14 10:36:19 UTC 2026 bench=math500 model=qwen3-0.6b arch=Qwen3ForResidualInjection kind=think phase=think think='--enable-thinking' topk=8 gpu=0
+[auto_alpha] dev=100 test=400
+[auto_alpha] === dev sweep (n=100) ===
+  dev α=0 -> 0.6700
+  dev α=0.02 -> 0.6800
+  dev α=0.03 -> 0.7200
+  dev α=0.5 -> 0.7100
+  dev α=0.8 -> 0.7000
+  dev α=1 -> 0.6800
+  dev α=3 -> 0.6800
+  dev α=8 -> 0.7000
+[auto_alpha] dev 最优 α=0.03 (acc=0.7200)
+[auto_alpha] === test (n=400) α=0.03 ===
+[auto_alpha] Sun Jun 14 11:21:59 UTC 2026 RESULT math500/qwen3-0.6b: base=0.6650 ours=0.6800 (α*=0.03)

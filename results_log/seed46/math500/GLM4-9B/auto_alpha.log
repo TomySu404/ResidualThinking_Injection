@@ -1,0 +1,14 @@
+[auto_alpha] Sun Jun 14 12:28:17 UTC 2026 bench=math500 model=glm-4-9b-chat arch=ChatGLMForResidualInjection kind=nothink phase=all think='' topk=8 gpu=0
+[auto_alpha] dev=100 test=400
+[auto_alpha] === dev sweep (n=100) ===
+  dev α=0 -> 0.5100
+  dev α=0.02 -> 0.4600
+  dev α=0.03 -> 0.5300
+  dev α=0.5 -> 0.5000
+  dev α=0.8 -> 0.5500
+  dev α=1 -> 0.5200
+  dev α=3 -> 0.3500
+  dev α=8 -> 0.1000
+[auto_alpha] dev 最优 α=0.8 (acc=0.5500)
+[auto_alpha] === test (n=400) α=0.8 ===
+[auto_alpha] Sun Jun 14 13:24:10 UTC 2026 RESULT math500/glm-4-9b-chat: base=0.5050 ours=0.4875 (α*=0.8)

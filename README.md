@@ -1,10 +1,10 @@
-[EN](README.en.md) / **CH**
+Language:  **CH** / [EN](README.en.md)
 
 # Residual Thinking Injection (RTI)
 
 *Residual Thinking Injection: Rethinking Soft Token Signals for LLM Reasoning Enhancement* · **AAAI 2027**
 
-> **预计开源日期 · 2027 年 1 月 10 日。** 代码正在进行发布前检查。安装和实验复现说明将随代码一同发布。
+[安装与评测](#安装与评测) · [复现结果与运行日志](results_log/seed46/README.md)
 
 ## 方法
 
@@ -112,3 +112,20 @@ $$
 对应论文表 2，分数均为百分比。MATH500、MBPP 和 HumanEval 取 seeds 46–48 的平均值，AIME 2025 报告 seed 46 的 pass@8。加粗表示同一模型下的最佳成绩。
 
 ![论文表 2 · Qwen3 主实验结果](assets/main-results.png)
+
+## 安装与评测
+
+在已安装 vLLM 的 Linux GPU 环境中，从仓库根目录运行。请自行准备模型和 JSONL 数据。以下命令演示评测入口，运行基线时加上 `--baseline` 并更换输出路径。
+
+```bash
+python -m pip install -e '.[test]'
+python -m pytest tests
+PYTHONPATH=. python examples/run_batch.py --model ./models/Qwen3-4B \
+  --data "$PWD/data/math500/test.jsonl" --dataset-name math500 \
+  --output-file ./output/ours/batch_output.jsonl --prompt-format chat \
+  --seed 46 --alpha 0.8 --residual-top-k 8 --max-tokens 8192
+```
+
+## 复现结果与运行日志
+
+因作者工作变动，我们无法继续访问原实验服务器，因此在新环境中重新开展代码效果复现实验，复现论文的主要结果。[复现结果与运行日志](results_log/seed46/README.md)涵盖 MATH500、HumanEval、MBPP 和 IFEval 四个任务，共 23 组模型与任务组合。每组均使用引擎 seed 46，分别运行基线和 RTI。

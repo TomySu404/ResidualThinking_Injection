@@ -1,0 +1,184 @@
+=== [humaneval] building vLLM engine ===
+[baseline] residual injection DISABLED — 使用 vLLM 原生模型。
+[engine] seed=46 (仅引擎层; 采样层始终随机)
+INFO 06-08 09:29:54 [utils.py:238] non-default args: {'seed': 46, 'gpu_memory_utilization': 0.95, 'disable_log_stats': True, 'enforce_eager': True, 'enable_chunked_prefill': False, 'model': './models/Llama-3.2-3B-Instruct/LLM-Research/Llama-3.2-3B-Instruct'}
+INFO 06-08 09:29:54 [model.py:531] Resolved architecture: LlamaForCausalLM
+INFO 06-08 09:29:54 [model.py:1554] Using max model len 131072
+WARNING 06-08 09:29:54 [arg_utils.py:2046] This model does not officially support disabling chunked prefill. Disabling this manually may cause the engine to crash or produce incorrect outputs.
+INFO 06-08 09:29:54 [vllm.py:747] Asynchronous scheduling is enabled.
+WARNING 06-08 09:29:54 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 06-08 09:29:54 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 06-08 09:29:54 [vllm.py:957] Cudagraph is disabled under eager mode
+(EngineCore_DP0 pid=15930) INFO 06-08 09:29:55 [core.py:101] Initializing a V1 LLM engine (v0.17.0) with config: model='./models/Llama-3.2-3B-Instruct/LLM-Research/Llama-3.2-3B-Instruct', speculative_config=None, tokenizer='./models/Llama-3.2-3B-Instruct/LLM-Research/Llama-3.2-3B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=131072, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=46, served_model_name=./models/Llama-3.2-3B-Instruct/LLM-Research/Llama-3.2-3B-Instruct, enable_prefix_caching=True, enable_chunked_prefill=False, pooler_config=None, compilation_config={'level': None, 'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'splitting_ops': [], 'compile_mm_encoder': False, 'compile_sizes': [], 'compile_ranges_split_points': [131072], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': True, 'static_all_moe_layers': []}
+(EngineCore_DP0 pid=15930) INFO 06-08 09:29:56 [parallel_state.py:1393] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://localhost:0 backend=nccl
+(EngineCore_DP0 pid=15930) INFO 06-08 09:29:56 [parallel_state.py:1715] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore_DP0 pid=15930) INFO 06-08 09:29:57 [base.py:106] Offloader set to NoopOffloader
+(EngineCore_DP0 pid=15930) INFO 06-08 09:29:57 [gpu_model_runner.py:4255] Starting to load model ./models/Llama-3.2-3B-Instruct/LLM-Research/Llama-3.2-3B-Instruct...
+(EngineCore_DP0 pid=15930) INFO 06-08 09:29:58 [cuda.py:405] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore_DP0 pid=15930) INFO 06-08 09:29:58 [flash_attn.py:587] Using FlashAttention version 3
+(EngineCore_DP0 pid=15930) 
+Loading safetensors checkpoint shards:   0% Completed | 0/2 [00:00<?, ?it/s]
+(EngineCore_DP0 pid=15930) 
+Loading safetensors checkpoint shards:  50% Completed | 1/2 [00:03<00:03,  3.80s/it]
+(EngineCore_DP0 pid=15930) 
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:04<00:00,  2.23s/it]
+(EngineCore_DP0 pid=15930) 
+Loading safetensors checkpoint shards: 100% Completed | 2/2 [00:04<00:00,  2.47s/it]
+(EngineCore_DP0 pid=15930) 
+(EngineCore_DP0 pid=15930) INFO 06-08 09:30:03 [default_loader.py:293] Loading weights took 4.98 seconds
+(EngineCore_DP0 pid=15930) INFO 06-08 09:30:03 [gpu_model_runner.py:4338] Model loading took 6.02 GiB memory and 5.423180 seconds
+(EngineCore_DP0 pid=15930) INFO 06-08 09:30:05 [gpu_worker.py:424] Available KV cache memory: 118.42 GiB
+(EngineCore_DP0 pid=15930) INFO 06-08 09:30:05 [kv_cache_utils.py:1314] GPU KV cache size: 1,108,656 tokens
+(EngineCore_DP0 pid=15930) INFO 06-08 09:30:05 [kv_cache_utils.py:1319] Maximum concurrency for 131,072 tokens per request: 8.46x
+(EngineCore_DP0 pid=15930) 2026-06-08 09:30:05,900 - INFO - autotuner.py:256 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore_DP0 pid=15930) 2026-06-08 09:30:07,103 - INFO - autotuner.py:262 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore_DP0 pid=15930) INFO 06-08 09:30:07 [core.py:282] init engine (profile, create kv cache, warmup model) took 3.56 seconds
+(EngineCore_DP0 pid=15930) WARNING 06-08 09:30:08 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+(EngineCore_DP0 pid=15930) WARNING 06-08 09:30:08 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(EngineCore_DP0 pid=15930) INFO 06-08 09:30:08 [vllm.py:957] Cudagraph is disabled under eager mode
+INFO 06-08 09:30:08 [llm.py:388] Supported tasks: ['generate']
+[humaneval] 使用 utils 评测器: HumanEval (dataset=humaneval)
+[humaneval] [warn] 已启用 utils 评测器, 忽略 --prompt-field/--prompt-template
+[build_evaluator_prompts] evaluator=HumanEval enable_thinking=True (仅打印首条)
+[build_evaluator_prompts] sample=0 rendered=
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 08 Jun 2026
+
+You are a helpful assistant that solves Python coding problems. You are given a function signature and you need to complete the function. Only provide code without explanations unless asked.<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+from typing import List
+
+
+def has_close_elements(numbers: List[float], threshold: float) -> bool:
+    """ Check if in given list of numbers, are any two numbers closer to each other than
+    given threshold.
+    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)
+    False
+    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)
+    True
+    """<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+============================================================
+
+humaneval:   0%|          | 0/2 [00:00<?, ?batch/s]
+
+Rendering prompts:   0%|          | 0/128 [00:00<?, ?it/s][A
+Rendering prompts: 100%|██████████| 128/128 [00:00<00:00, 2164.68it/s]
+
+
+Processed prompts:   0%|          | 0/128 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s][A
+
+Processed prompts:   1%|          | 1/128 [00:00<01:39,  1.28it/s, est. speed input: 251.32 toks/s, output: 20.52 toks/s][A
+
+Processed prompts:   4%|▍         | 5/128 [00:00<00:18,  6.83it/s, est. speed input: 826.25 toks/s, output: 96.50 toks/s][A
+
+Processed prompts:   5%|▌         | 7/128 [00:01<00:13,  8.81it/s, est. speed input: 980.78 toks/s, output: 126.80 toks/s][A
+
+Processed prompts:   7%|▋         | 9/128 [00:01<00:11, 10.66it/s, est. speed input: 1207.18 toks/s, output: 154.90 toks/s][A
+
+Processed prompts:   9%|▉         | 12/128 [00:01<00:08, 13.07it/s, est. speed input: 1425.28 toks/s, output: 193.73 toks/s][A
+
+Processed prompts:  12%|█▏        | 15/128 [00:01<00:06, 16.39it/s, est. speed input: 1686.27 toks/s, output: 237.48 toks/s][A
+
+Processed prompts:  16%|█▋        | 21/128 [00:01<00:04, 24.63it/s, est. speed input: 2251.53 toks/s, output: 332.68 toks/s][A
+
+Processed prompts:  20%|█▉        | 25/128 [00:01<00:03, 27.43it/s, est. speed input: 2517.38 toks/s, output: 388.86 toks/s][A
+
+Processed prompts:  24%|██▍       | 31/128 [00:01<00:02, 33.30it/s, est. speed input: 2880.04 toks/s, output: 483.72 toks/s][A
+
+Processed prompts:  31%|███▏      | 40/128 [00:01<00:02, 42.45it/s, est. speed input: 3560.70 toks/s, output: 631.27 toks/s][A
+
+Processed prompts:  38%|███▊      | 49/128 [00:02<00:01, 45.04it/s, est. speed input: 3894.13 toks/s, output: 770.51 toks/s][A
+
+Processed prompts:  44%|████▍     | 56/128 [00:02<00:01, 48.88it/s, est. speed input: 4190.92 toks/s, output: 888.88 toks/s][A
+
+Processed prompts:  48%|████▊     | 62/128 [00:02<00:01, 48.67it/s, est. speed input: 4425.32 toks/s, output: 981.71 toks/s][A
+
+Processed prompts:  52%|█████▏    | 67/128 [00:02<00:01, 47.61it/s, est. speed input: 4577.00 toks/s, output: 1057.32 toks/s][A
+
+Processed prompts:  57%|█████▋    | 73/128 [00:02<00:01, 48.21it/s, est. speed input: 4781.15 toks/s, output: 1153.07 toks/s][A
+
+Processed prompts:  62%|██████▏   | 79/128 [00:02<00:00, 50.27it/s, est. speed input: 4974.69 toks/s, output: 1256.07 toks/s][A
+
+Processed prompts:  66%|██████▋   | 85/128 [00:02<00:01, 40.10it/s, est. speed input: 4922.47 toks/s, output: 1312.06 toks/s][A
+
+Processed prompts:  72%|███████▏  | 92/128 [00:03<00:00, 44.29it/s, est. speed input: 5134.32 toks/s, output: 1439.14 toks/s][A
+
+Processed prompts:  76%|███████▌  | 97/128 [00:03<00:00, 40.62it/s, est. speed input: 5205.46 toks/s, output: 1502.45 toks/s][A
+
+Processed prompts:  80%|███████▉  | 102/128 [00:03<00:00, 34.39it/s, est. speed input: 5118.52 toks/s, output: 1546.12 toks/s][A
+
+Processed prompts:  84%|████████▎ | 107/128 [00:03<00:00, 34.94it/s, est. speed input: 5166.19 toks/s, output: 1623.49 toks/s][A
+
+Processed prompts:  87%|████████▋ | 111/128 [00:03<00:00, 26.21it/s, est. speed input: 4995.28 toks/s, output: 1618.03 toks/s][A
+
+Processed prompts:  90%|████████▉ | 115/128 [00:03<00:00, 27.78it/s, est. speed input: 5042.39 toks/s, output: 1687.65 toks/s][A
+
+Processed prompts:  93%|█████████▎| 119/128 [00:04<00:00, 23.99it/s, est. speed input: 4895.78 toks/s, output: 1715.06 toks/s][A
+
+Processed prompts:  95%|█████████▌| 122/128 [00:04<00:00, 15.05it/s, est. speed input: 4541.62 toks/s, output: 1637.46 toks/s][A
+
+Processed prompts:  98%|█████████▊| 125/128 [00:05<00:00, 10.92it/s, est. speed input: 4200.00 toks/s, output: 1565.82 toks/s][A
+
+Processed prompts:  99%|█████████▉| 127/128 [00:07<00:00,  3.72it/s, est. speed input: 3039.62 toks/s, output: 1178.59 toks/s][A
+
+Processed prompts: 100%|██████████| 128/128 [00:07<00:00,  3.72it/s, est. speed input: 2812.86 toks/s, output: 1119.73 toks/s][A
+Processed prompts: 100%|██████████| 128/128 [00:07<00:00, 16.26it/s, est. speed input: 2812.86 toks/s, output: 1119.73 toks/s]
+
+humaneval:   0%|          | 0/2 [00:09<?, ?batch/s, accuracy=53.12%, records=128/164]
+humaneval:  50%|█████     | 1/2 [00:09<00:09,  9.43s/batch, accuracy=53.12%, records=128/164]
+
+Rendering prompts:   0%|          | 0/36 [00:00<?, ?it/s][A
+Rendering prompts: 100%|██████████| 36/36 [00:00<00:00, 1574.72it/s]
+
+
+Processed prompts:   0%|          | 0/36 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s][A
+
+Processed prompts:   3%|▎         | 1/36 [00:00<00:25,  1.37it/s, est. speed input: 400.22 toks/s, output: 39.61 toks/s][A
+
+Processed prompts:  11%|█         | 4/36 [00:00<00:05,  5.37it/s, est. speed input: 1167.29 toks/s, output: 139.85 toks/s][A
+
+Processed prompts:  19%|█▉        | 7/36 [00:01<00:03,  8.91it/s, est. speed input: 1699.72 toks/s, output: 234.41 toks/s][A
+
+Processed prompts:  28%|██▊       | 10/36 [00:01<00:02, 12.25it/s, est. speed input: 2229.43 toks/s, output: 330.85 toks/s][A
+
+Processed prompts:  36%|███▌      | 13/36 [00:01<00:01, 15.58it/s, est. speed input: 2734.55 toks/s, output: 424.28 toks/s][A
+
+Processed prompts:  44%|████▍     | 16/36 [00:01<00:02,  9.77it/s, est. speed input: 2454.90 toks/s, output: 423.01 toks/s][A
+
+Processed prompts:  50%|█████     | 18/36 [00:02<00:02,  8.17it/s, est. speed input: 2281.67 toks/s, output: 439.26 toks/s][A
+
+Processed prompts:  56%|█████▌    | 20/36 [00:02<00:02,  7.51it/s, est. speed input: 2204.12 toks/s, output: 466.41 toks/s][A
+
+Processed prompts:  61%|██████    | 22/36 [00:02<00:01,  7.09it/s, est. speed input: 2169.98 toks/s, output: 499.29 toks/s][A
+
+Processed prompts:  64%|██████▍   | 23/36 [00:02<00:01,  7.30it/s, est. speed input: 2177.37 toks/s, output: 524.15 toks/s][A
+
+Processed prompts:  75%|███████▌  | 27/36 [00:03<00:00, 10.03it/s, est. speed input: 2366.35 toks/s, output: 655.08 toks/s][A
+
+Processed prompts:  81%|████████  | 29/36 [00:04<00:01,  4.97it/s, est. speed input: 1962.61 toks/s, output: 587.68 toks/s][A
+
+Processed prompts:  83%|████████▎ | 30/36 [00:04<00:01,  4.59it/s, est. speed input: 1900.26 toks/s, output: 592.57 toks/s][A
+
+Processed prompts:  86%|████████▌ | 31/36 [00:04<00:01,  4.34it/s, est. speed input: 1882.44 toks/s, output: 602.33 toks/s][A
+
+Processed prompts:  89%|████████▉ | 32/36 [00:05<00:00,  4.15it/s, est. speed input: 1832.67 toks/s, output: 614.06 toks/s][A
+
+Processed prompts:  92%|█████████▏| 33/36 [00:06<00:01,  1.64it/s, est. speed input: 1381.04 toks/s, output: 494.11 toks/s][A
+
+Processed prompts:  94%|█████████▍| 34/36 [00:08<00:01,  1.21it/s, est. speed input: 1180.60 toks/s, output: 452.17 toks/s][A
+
+Processed prompts:  97%|█████████▋| 35/36 [00:08<00:00,  1.31it/s, est. speed input: 1142.34 toks/s, output: 468.86 toks/s][A
+
+Processed prompts: 100%|██████████| 36/36 [00:11<00:00,  1.17s/it, est. speed input: 939.09 toks/s, output: 419.82 toks/s] [A
+
+Processed prompts: 100%|██████████| 36/36 [00:11<00:00,  1.17s/it, est. speed input: 939.09 toks/s, output: 419.82 toks/s][A
+Processed prompts: 100%|██████████| 36/36 [00:11<00:00,  3.20it/s, est. speed input: 939.09 toks/s, output: 419.82 toks/s]
+
+humaneval:  50%|█████     | 1/2 [00:21<00:09,  9.43s/batch, accuracy=48.17%, records=164/164]
+humaneval: 100%|██████████| 2/2 [00:21<00:00, 11.10s/batch, accuracy=48.17%, records=164/164]
+humaneval: 100%|██████████| 2/2 [00:21<00:00, 10.85s/batch, accuracy=48.17%, records=164/164]
+[humaneval] processed 164 in 21.70s | pass@1 79/164 = 48.17% | output ./output/llama/0604/humaneval/humaneval/Llama-3.2-3B-Instruct/batch_20260608_092949/batch_output.jsonl

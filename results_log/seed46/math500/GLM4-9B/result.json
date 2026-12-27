@@ -1,0 +1,8 @@
+{
+  "benchmark": "math500",
+  "model": "glm-4-9b-chat",
+  "best_alpha": "0.8",
+  "test_baseline": 0.505,
+  "test_ours": 0.4875,
+  "delta_pp": -1.75
+}

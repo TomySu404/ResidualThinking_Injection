@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "residual-injection"
+version = "0.1.0"
+description = "Top-K soft-embedding residual injection for vLLM (V1)"
+requires-python = ">=3.9"
+dependencies = [
+    "torch",
+    "tqdm",
+    "sympy",
+    "pylatexenc",
+    "numpy",
+    # vllm 不在此处固定, 由使用环境提供 (例如 pip install vllm)
+]
+
+# vLLM 插件入口点: 安装后, vLLM 会在每个进程自动调用 register()
+[project.entry-points."vllm.general_plugins"]
+residual_injection = "residual_injection.plugin:register"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

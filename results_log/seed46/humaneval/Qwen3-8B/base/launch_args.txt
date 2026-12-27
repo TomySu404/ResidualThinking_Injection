@@ -1,0 +1,8 @@
+========== run_batch_flex ==========
+Model:          ./models/Qwen3-8B/
+Residual arch:  Qwen3ForResidualInjection
+Dataset:        humaneval
+Baseline:       1
+Output:         ./output/0604/humaneval/humaneval/qwen3-8b/batch_20260605_153151
+====================================
+Command: python ./examples/run_batch.py --model ./models/Qwen3-8B/ --data ./score/humaneval/humaneval.jsonl --data-root ./data --output-file ./output/0604/humaneval/humaneval/qwen3-8b/batch_20260605_153151/batch_output.jsonl --batch-size 128 --max-tokens 8192 --alpha 0.5 --residual-top-k 16 --gpu-memory-utilization 0.95 --temperature 0.6 --top-p 0.95 --top-k 20 --presence-penalty 0.0 --num-samples 1 --passk-temperature 0.6 --passk-top-p 0.95 --prompt-format chat --skip 0 --inject-phase think --inject-layer 0 --summary-file ./output/0604/humaneval/humaneval/qwen3-8b/batch_20260605_153151/batch_output.summary.json --dataset-name humaneval --prompt-field prompt --seed 46 --residual-arch Qwen3ForResidualInjection --baseline --enable-thinking --think-start-token <think> --think-end-token </think> --deterministic
